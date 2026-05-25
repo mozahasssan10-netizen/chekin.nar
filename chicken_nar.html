@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Nar - توصيل لجميع الفروع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #F5B800;
+            --gold-dark: #D4920A;
+            --gold-light: #FFD84D;
+            --red: #C0281C;
+            --red-dark: #8B1A10;
+            --cream: #FFF8E7;
+            --warm-white: #FFFDF5;
+            --text-dark: #2C1A0E;
+            --text-mid: #5C3D20;
+            --bg-gold: #F5B800;
+            --border-gold: rgba(192,40,28,0.2);
+            --shadow-gold: rgba(213,130,10,0.35);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: var(--warm-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: var(--warm-white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+            padding: 0.75rem 2rem;
+        }
+
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-svg { height: 56px; width: auto; }
+        .logo-svg-footer { height: 80px; width: auto; }
+        .logo-svg-eid { height: 130px; width: auto; }
+
+        nav.desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(245,184,0,0.15);
+            color: var(--red);
+        }
+
+        .btn-order-header {
+            background: var(--red);
+            color: #fff;
+            padding: 0.65rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(192,40,28,0.35);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-order-header:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192,40,28,0.45);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 26px;
+            height: 3px;
+            background: var(--text-dark);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--warm-white);
+            z-index: 999;
+            padding: 5rem 2rem 2rem;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav.active { display: flex; }
+        .mobile-nav .nav-link { font-size: 1.4rem; padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--gold) 0%, #F5C800 40%, #E8A800 70%, var(--gold-dark) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Bokeh / light circles background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 25%, rgba(255,255,255,0.35) 0%, transparent 30%),
+                radial-gradient(circle at 80% 15%, rgba(255,255,255,0.25) 0%, transparent 25%),
+                radial-gradient(circle at 60% 75%, rgba(255,220,0,0.4) 0%, transparent 35%),
+                radial-gradient(circle at 30% 80%, rgba(255,255,255,0.15) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        /* Confetti dots */
+        .confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti-dot {
+            position: absolute;
+            border-radius: 50%;
+            animation: confettiFall linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+        }
+
+        .hero-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 2rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text { text-align: right; }
+
+        .hero-eid-tag {
+            display: inline-block;
+            background: rgba(192,40,28,0.15);
+            border: 2px solid var(--red);
+            color: var(--red);
+            padding: 0.4rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--red-dark);
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 2px 0 rgba(255,255,255,0.3);
+            animation: slideUp 0.7s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--text-mid);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: slideUp 0.7s ease 0.15s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-order-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--red);
+            color: #fff;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(192,40,28,0.45), 0 0 0 0 rgba(192,40,28,0.3);
+            transition: all 0.4s ease;
+            animation: slideUp 0.7s ease 0.3s forwards, heroPulse 2.5s ease-in-out infinite 1s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes heroPulse {
+            0%,100% { box-shadow: 0 8px 30px rgba(192,40,28,0.45), 0 0 0 0 rgba(192,40,28,0.3); }
+            50% { box-shadow: 0 8px 30px rgba(192,40,28,0.45), 0 0 0 18px rgba(192,40,28,0); }
+        }
+
+        .btn-order-hero:hover {
+            transform: translateY(-4px) scale(1.03);
+            background: var(--red-dark);
+        }
+
+        .btn-order-hero svg {
+            width: 26px; height: 26px;
+            animation: phoneRing 2s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes phoneRing {
+            0%,60%,100% { transform: rotate(0); }
+            10% { transform: rotate(15deg); }
+            20% { transform: rotate(-15deg); }
+            30% { transform: rotate(10deg); }
+            40% { transform: rotate(-10deg); }
+        }
+
+        .hero-food-img {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: slideUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-food-img img {
+            width: 100%;
+            max-width: 500px;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.25));
+            animation: floatFood 4s ease-in-out infinite;
+        }
+
+        @keyframes floatFood {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            font-size: 3rem;
+            animation: balloonFloat linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes balloonFloat {
+            0% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(-5deg); }
+        }
+
+        /* ===== EID BANNER ===== */
+        .eid-banner {
+            background: linear-gradient(135deg, var(--gold) 0%, #F5C800 50%, var(--gold-dark) 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eid-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, transparent 60%),
+                radial-gradient(circle at 10% 90%, rgba(255,255,255,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(255,255,255,0.15) 0%, transparent 40%);
+        }
+
+        .eid-logo {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        .eid-logo-icon {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 40px rgba(192,40,28,0.4), 0 0 0 8px rgba(255,255,255,0.3);
+            font-size: 3.5rem;
+        }
+
+        .eid-brand {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            color: var(--red-dark);
+            text-shadow: 2px 3px 0 rgba(255,255,255,0.4);
+        }
+
+        .eid-tagline {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-mid);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .eid-greeting {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 900;
+            color: var(--red);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.3);
+        }
+
+        .eid-sub {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: var(--text-mid);
+            font-style: italic;
+        }
+
+        .eid-balloons {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories-section {
+            padding: 5rem 2rem;
+            background: var(--warm-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--text-dark);
+            padding: 0.4rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-mid);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            max-width: 1300px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .cat-card {
+            background: var(--cream);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            opacity: 0;
+            transform: translateY(40px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .cat-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 16px 40px var(--shadow-gold);
+        }
+
+        .cat-img-wrap {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            position: relative;
+            background: #2C1A0E;
+        }
+
+        .cat-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat-card:hover .cat-img-wrap img {
+            transform: scale(1.12);
+        }
+
+        .cat-name {
+            padding: 0.85rem 1rem;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            background: var(--cream);
+        }
+
+        .cat-card:hover .cat-name {
+            color: var(--red);
+        }
+
+        /* ===== APP PROMO ===== */
+        .app-section {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .app-inner {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            box-shadow: 0 8px 24px rgba(192,40,28,0.35);
+        }
+
+        .app-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--red-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #000;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .app-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .app-btn-label { line-height: 1.2; }
+        .app-btn-label span:first-child { font-size: 0.7rem; opacity: 0.8; display: block; }
+        .app-btn-label span:last-child { font-size: 1rem; font-weight: 700; }
+
+        /* ===== BRANCHES ===== */
+        .branches-section {
+            padding: 5rem 2rem;
+            background: #FFF9EE;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .branch-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 1.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 2px solid rgba(245,184,0,0.2);
+            transition: all 0.35s ease;
+            opacity: 0;
+            transform: translateY(40px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .branch-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .branch-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 14px 35px var(--shadow-gold);
+        }
+
+        .branch-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px var(--shadow-gold);
+        }
+
+        .branch-info { flex: 1; }
+
+        .branch-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .branch-area {
+            color: var(--text-mid);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .branch-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.85rem;
+            background: rgba(76,175,80,0.1);
+            border: 1px solid rgba(76,175,80,0.3);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #388e3c;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px; height: 7px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%,100% { opacity:1; } 50% { opacity:0.3; }
+        }
+
+        /* ===== MENU ===== */
+        .menu-section {
+            padding: 5rem 2rem;
+            background: var(--warm-white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .menu-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .menu-item:hover {
+            transform: scale(1.03) translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .menu-image {
+            transform: scale(1.12);
+        }
+
+        .menu-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20,10,5,0.9) 0%, rgba(20,10,5,0.3) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.2rem;
+            transform: translateY(6px);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .menu-name { transform: translateY(0); }
+
+        .menu-price {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.3s ease 0.05s;
+        }
+
+        .menu-item:hover .menu-price {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .add-btn {
+            position: absolute;
+            top: 0.85rem;
+            left: 0.85rem;
+            width: 44px;
+            height: 44px;
+            background: var(--red);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0) rotate(-180deg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 20px rgba(192,40,28,0.45);
+        }
+
+        .menu-item:hover .add-btn {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+
+        .add-btn:hover {
+            background: var(--gold);
+            transform: scale(1.15) rotate(90deg);
+        }
+
+        .add-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: white;
+            stroke-width: 3;
+        }
+
+        .add-menu-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        .add-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 2rem;
+            background: transparent;
+            border: 2px dashed var(--gold);
+            border-radius: 14px;
+            color: var(--text-mid);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-menu-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(192,40,28,0.05);
+        }
+
+        .add-menu-btn svg {
+            width: 22px; height: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .add-menu-btn:hover svg { transform: rotate(90deg); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--text-dark);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-tagline {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-order {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--red);
+            color: #fff;
+            padding: 1rem 2.25rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 2.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 24px rgba(192,40,28,0.4);
+        }
+
+        .footer-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(192,40,28,0.5);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .social-link {
+            width: 46px;
+            height: 46px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--text-dark);
+            transform: translateY(-4px);
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.85rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notif {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            z-index: 9999;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 24px rgba(76,175,80,0.4);
+        }
+
+        .notif.show { transform: translateX(-50%) translateY(0); }
+
+        /* ===== TABS ===== */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.65rem 1.6rem;
+            border-radius: 40px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--text-mid);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.28s ease;
+        }
+
+        .menu-tab:hover {
+            background: rgba(245,184,0,0.15);
+            color: var(--red);
+        }
+
+        .menu-tab.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(192,40,28,0.35);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: flex; }
+            .desktop-nav { display: none; }
+            .btn-order-header { display: none; }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+
+            .hero-food-img { order: -1; }
+            .hero-text { text-align: center; }
+
+            .hero-title { font-size: 2rem; }
+            .hero-sub { font-size: 1rem; }
+            .btn-order-hero { font-size: 1rem; padding: 0.85rem 1.75rem; }
+
+            .eid-greeting { font-size: 2.2rem; }
+            .eid-sub { font-size: 1.4rem; }
+
+            .branches-grid { grid-template-columns: 1fr; }
+
+            .menu-tabs { gap: 0.4rem; }
+            .menu-tab { font-size: 0.9rem; padding: 0.55rem 1.1rem; }
+
+            .app-buttons { flex-direction: column; align-items: center; }
+
+            .footer { padding: 3rem 1rem 1.5rem; }
+            .social-links { flex-wrap: wrap; }
+        }
+
+        @media (max-width: 500px) {
+            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+            .header { padding: 0.6rem 1rem; }
+            .hero-inner { padding: 1.5rem 1rem; }
+            .categories-section { padding: 3rem 1rem; }
+            .branches-section { padding: 3rem 1rem; }
+            .menu-section { padding: 3rem 1rem; }
+            .eid-banner { padding: 3rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <!-- Chicken Nar Real Logo -->
+                <svg class="logo-svg" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="bgGradH" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#5a2800"/>
+                      <stop offset="60%" stop-color="#3a1800"/>
+                      <stop offset="100%" stop-color="#1a0800"/>
+                    </radialGradient>
+                    <radialGradient id="neonH" cx="50%" cy="50%" r="50%">
+                      <stop offset="75%" stop-color="transparent"/>
+                      <stop offset="90%" stop-color="#FF8C00" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#FFD700" stop-opacity="0.4"/>
+                    </radialGradient>
+                    <filter id="glowH">
+                      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                    <pattern id="hexH" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+                      <polygon points="2.5,0 5,1.5 5,3.5 2.5,5 0,3.5 0,1.5" fill="none" stroke="#6b3a1a" stroke-width="0.3" opacity="0.6"/>
+                    </pattern>
+                    <clipPath id="circleClipH"><circle cx="30" cy="30" r="28"/></clipPath>
+                    <linearGradient id="wingGradH" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FF4500"/>
+                      <stop offset="50%" stop-color="#FF8C00"/>
+                      <stop offset="100%" stop-color="#FFD700"/>
+                    </linearGradient>
+                    <linearGradient id="textGradH" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFE84D"/>
+                      <stop offset="100%" stop-color="#F5B800"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Circle dark bg with honeycomb -->
+                  <circle cx="30" cy="30" r="28" fill="url(#bgGradH)"/>
+                  <circle cx="30" cy="30" r="28" fill="url(#hexH)" clip-path="url(#circleClipH)"/>
+                  <!-- Neon ring glow -->
+                  <circle cx="30" cy="30" r="27" fill="none" stroke="#FF8C00" stroke-width="3" opacity="0.9" filter="url(#glowH)"/>
+                  <circle cx="30" cy="30" r="24" fill="none" stroke="#FFD700" stroke-width="0.8" opacity="0.5"/>
+                  <!-- Gold border ring -->
+                  <circle cx="30" cy="30" r="28" fill="none" stroke="#D4920A" stroke-width="2"/>
+
+                  <!-- Wings Left -->
+                  <g filter="url(#glowH)">
+                    <path d="M5 32 Q-2 24 1 14 Q5 22 10 25 Q3 17 7 9 Q11 18 14 23 Q9 14 14 8 Q17 18 16 26 Z" fill="url(#wingGradH)" opacity="0.95"/>
+                  </g>
+                  <!-- Wings Right -->
+                  <g filter="url(#glowH)">
+                    <path d="M55 32 Q62 24 59 14 Q55 22 50 25 Q57 17 53 9 Q49 18 46 23 Q51 14 46 8 Q43 18 44 26 Z" fill="url(#wingGradH)" opacity="0.95"/>
+                  </g>
+
+                  <!-- Rooster silhouette -->
+                  <g transform="translate(22,6) scale(0.5)">
+                    <!-- Body -->
+                    <ellipse cx="16" cy="30" rx="12" ry="10" fill="#F5B800"/>
+                    <!-- Neck -->
+                    <rect x="13" y="18" width="6" height="10" rx="3" fill="#F5B800"/>
+                    <!-- Head -->
+                    <circle cx="16" cy="14" r="7" fill="#F5B800"/>
+                    <!-- Comb -->
+                    <path d="M13 9 Q14 4 15 8 Q16 3 17 7 Q18 4 19 9" fill="#C0281C" stroke="#C0281C" stroke-width="0.5"/>
+                    <!-- Wattle -->
+                    <path d="M17 16 Q20 18 18 21 Q16 19 17 16" fill="#C0281C"/>
+                    <!-- Beak -->
+                    <path d="M21 14 L26 15 L21 17 Z" fill="#FFD84D"/>
+                    <!-- Eye -->
+                    <circle cx="18" cy="13" r="2" fill="#1a0800"/>
+                    <circle cx="18.5" cy="12.5" r="0.7" fill="#fff"/>
+                    <!-- Tail feathers -->
+                    <path d="M4 25 Q-4 18 -3 8 Q1 18 5 22" fill="#F5B800"/>
+                    <path d="M4 30 Q-6 26 -5 15 Q0 24 5 26" fill="#FFD84D" opacity="0.8"/>
+                    <path d="M3 35 Q-5 34 -3 24 Q1 30 5 30" fill="#FF8C00" opacity="0.7"/>
+                    <!-- Legs -->
+                    <rect x="12" y="40" width="3" height="8" rx="1" fill="#F5B800"/>
+                    <rect x="17" y="40" width="3" height="8" rx="1" fill="#F5B800"/>
+                    <!-- Crown -->
+                    <path d="M10 10 L12 5 L14 9 L16 3 L18 9 L20 5 L22 10 Z" fill="#FFD700" stroke="#F5B800" stroke-width="0.5"/>
+                  </g>
+
+                  <!-- Text area - right side of circle -->
+                  <!-- "Chicken" italic script -->
+                  <text x="68" y="24" font-family="'Georgia',serif" font-style="italic" font-weight="700" font-size="10" fill="url(#textGradH)" filter="url(#glowH)" letter-spacing="0.5">Chicken</text>
+                  <!-- "Nar" big bold -->
+                  <text x="62" y="38" font-family="'Georgia',serif" font-style="italic" font-weight="900" font-size="15" fill="url(#textGradH)" filter="url(#glowH)" letter-spacing="1">Nar</text>
+                  <!-- Red bar + tagline -->
+                  <rect x="62" y="41" width="110" height="10" rx="2" fill="#C0281C" opacity="0.85"/>
+                  <text x="117" y="49" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="6" fill="#fff" letter-spacing="0.8">Fried Chicken And Burger</text>
+                </svg>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="#home" class="nav-link">الرئيسية</a>
+                <a href="#menu-cats" class="nav-link">قائمة الطعام</a>
+                <a href="#offers" class="nav-link">العروض</a>
+                <a href="#branches" class="nav-link">فروعنا</a>
+                <a href="#contact" class="nav-link">عنا</a>
+            </nav>
+
+            <a href="tel:17330" class="btn-order-header">اطلب الآن</a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#home" class="nav-link">الرئيسية</a>
+        <a href="#menu-cats" class="nav-link">قائمة الطعام</a>
+        <a href="#offers" class="nav-link">العروض</a>
+        <a href="#branches" class="nav-link">فروعنا</a>
+        <a href="#contact" class="nav-link">عنا</a>
+        <a href="tel:17330" class="btn-order-header" style="text-align:center;margin-top:1rem;">اطلب الآن: 17330</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <!-- Confetti -->
+        <div class="confetti" id="confettiContainer"></div>
+
+        <!-- Balloons -->
+        <span class="balloon" style="top:10%;right:5%;animation-duration:3.5s;">🎈</span>
+        <span class="balloon" style="top:15%;left:8%;animation-duration:4s;animation-delay:-1s;">🎈</span>
+        <span class="balloon" style="bottom:20%;right:12%;animation-duration:3s;animation-delay:-2s;">🎈</span>
+        <span class="balloon" style="top:30%;left:3%;animation-duration:5s;animation-delay:-0.5s;opacity:0.7;">🎈</span>
+
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div style="margin-bottom:1.5rem;">
+                  <!-- Hero Chicken Nar Logo -->
+                  <svg style="height:150px;width:auto;" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="bgGradBig" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#5a2800"/>
+                        <stop offset="60%" stop-color="#3a1800"/>
+                        <stop offset="100%" stop-color="#1a0800"/>
+                      </radialGradient>
+                      <filter id="glowBig" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                      <filter id="glowText" x="-10%" y="-10%" width="120%" height="120%">
+                        <feGaussianBlur stdDeviation="2" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                      <pattern id="hexBig" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+                        <polygon points="4,0 8,2.5 8,5.5 4,8 0,5.5 0,2.5" fill="none" stroke="#7a4020" stroke-width="0.5" opacity="0.7"/>
+                      </pattern>
+                      <clipPath id="circClipBig"><circle cx="75" cy="75" r="70"/></clipPath>
+                      <linearGradient id="wingGradBig" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#CC2200"/>
+                        <stop offset="40%" stop-color="#FF6600"/>
+                        <stop offset="80%" stop-color="#FF9900"/>
+                        <stop offset="100%" stop-color="#FFD700"/>
+                      </linearGradient>
+                      <linearGradient id="textYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF176"/>
+                        <stop offset="40%" stop-color="#FFE000"/>
+                        <stop offset="100%" stop-color="#F5B800"/>
+                      </linearGradient>
+                      <linearGradient id="neonRingBig" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFD700"/>
+                        <stop offset="50%" stop-color="#FF8C00"/>
+                        <stop offset="100%" stop-color="#FFD700"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Dark circle with honeycomb -->
+                    <circle cx="75" cy="75" r="70" fill="url(#bgGradBig)"/>
+                    <circle cx="75" cy="75" r="70" fill="url(#hexBig)" clip-path="url(#circClipBig)"/>
+
+                    <!-- Neon glow rings -->
+                    <circle cx="75" cy="75" r="68" fill="none" stroke="#FF8C00" stroke-width="6" opacity="0.7" filter="url(#glowBig)"/>
+                    <circle cx="75" cy="75" r="68" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.9"/>
+                    <circle cx="75" cy="75" r="62" fill="none" stroke="#FF8C00" stroke-width="1" opacity="0.4"/>
+
+                    <!-- Gold outer border -->
+                    <circle cx="75" cy="75" r="70" fill="none" stroke="url(#neonRingBig)" stroke-width="3"/>
+
+                    <!-- LEFT WING -->
+                    <g filter="url(#glowBig)">
+                      <path d="M10 80 Q-8 60 -2 35 Q8 55 18 62 Q2 45 8 25 Q16 45 22 56 Q12 36 20 20 Q28 42 26 60 Q20 50 18 68 Z" fill="url(#wingGradBig)" opacity="0.98"/>
+                    </g>
+                    <!-- RIGHT WING -->
+                    <g filter="url(#glowBig)">
+                      <path d="M140 80 Q158 60 152 35 Q142 55 132 62 Q148 45 142 25 Q134 45 128 56 Q138 36 130 20 Q122 42 124 60 Q130 50 132 68 Z" fill="url(#wingGradBig)" opacity="0.98"/>
+                    </g>
+
+                    <!-- ROOSTER (bigger, detailed) -->
+                    <g transform="translate(37,12) scale(0.85)">
+                      <!-- Tail feathers flowing left -->
+                      <path d="M8 52 Q-10 40 -8 22 Q-2 38 8 45" fill="#F5B800" opacity="0.9"/>
+                      <path d="M8 58 Q-14 50 -12 30 Q-4 46 8 52" fill="#FFD84D" opacity="0.75"/>
+                      <path d="M7 65 Q-10 60 -8 44 Q-1 55 7 58" fill="#FF8C00" opacity="0.6"/>
+                      <!-- Body -->
+                      <ellipse cx="26" cy="60" rx="20" ry="17" fill="#F5B800"/>
+                      <!-- Neck -->
+                      <path d="M20 44 Q26 38 32 44 Q30 52 22 52 Z" fill="#F5B800"/>
+                      <!-- Head -->
+                      <circle cx="28" cy="30" r="14" fill="#F5B800"/>
+                      <!-- Comb (red) -->
+                      <path d="M23 18 Q24 10 26 16 Q28 8 29 15 Q31 9 33 17 Q34 11 35 18" fill="#C0281C" stroke="#C0281C" stroke-width="0.5" stroke-linejoin="round"/>
+                      <!-- Wattle -->
+                      <path d="M32 34 Q38 38 35 44 Q30 40 32 34" fill="#C0281C"/>
+                      <!-- Beak -->
+                      <path d="M38 29 L47 31 L38 34 Z" fill="#FFD84D" stroke="#F5B800" stroke-width="0.5"/>
+                      <!-- Eye -->
+                      <circle cx="33" cy="27" r="4" fill="#1a0800"/>
+                      <circle cx="34" cy="26" r="1.5" fill="#fff"/>
+                      <circle cx="34.5" cy="26.5" r="0.5" fill="#1a0800"/>
+                      <!-- Crown/King crown -->
+                      <path d="M19 20 L22 12 L25 19 L28 10 L31 19 L34 12 L37 20 Z" fill="#FFD700" stroke="#F5B800" stroke-width="0.8"/>
+                      <circle cx="28" cy="11" r="2" fill="#FF4500"/>
+                      <!-- Legs -->
+                      <rect x="20" y="77" width="5" height="13" rx="2" fill="#F5B800"/>
+                      <rect x="28" y="77" width="5" height="13" rx="2" fill="#F5B800"/>
+                      <path d="M14 90 L20 77 L25 90" fill="none" stroke="#F5B800" stroke-width="2"/>
+                      <path d="M22 90 L28 77 L33 90" fill="none" stroke="#F5B800" stroke-width="2"/>
+                    </g>
+
+                    <!-- TEXT RIGHT SIDE -->
+                    <!-- "Chicken" - italic cursive style -->
+                    <text x="168" y="60" font-family="'Georgia',serif" font-style="italic" font-weight="700" font-size="28" fill="url(#textYellow)" filter="url(#glowText)" letter-spacing="1">Chicken</text>
+                    <!-- "Nar" - big bold -->
+                    <text x="158" y="98" font-family="'Georgia',serif" font-style="italic" font-weight="900" font-size="40" fill="url(#textYellow)" filter="url(#glowText)" letter-spacing="2">Nar</text>
+                    <!-- Red bar with white text -->
+                    <rect x="158" y="104" width="135" height="18" rx="3" fill="#C0281C"/>
+                    <text x="225" y="116" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="10" fill="#fff" letter-spacing="1" font-weight="600">Fried Chicken And Burger</text>
+                  </svg>
+                </div>
+                <p class="hero-sub">استمتع بأشهى الأطباق مع توصيل سريع لباب منزلك</p>
+                <a href="tel:17330" class="btn-order-hero">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    اطلب الآن: 17330
+                </a>
+            </div>
+
+            <div class="hero-food-img">
+                <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&h=450&fit=crop" alt="وجبة مميزة">
+            </div>
+        </div>
+    </section>
+
+    <!-- EID BANNER -->
+    <section class="eid-banner" id="offers">
+        <div class="eid-balloons">
+            <span class="balloon" style="top:5%;right:8%;animation-duration:3s;">🎈</span>
+            <span class="balloon" style="top:10%;left:10%;animation-duration:4s;animation-delay:-1.5s;">🎈</span>
+            <span class="balloon" style="bottom:10%;right:15%;animation-duration:3.5s;animation-delay:-0.5s;">🎈</span>
+            <span class="balloon" style="bottom:5%;left:5%;animation-duration:4.5s;animation-delay:-2s;">🎈</span>
+        </div>
+
+        <div class="eid-logo" style="position:relative;z-index:2;">
+            <svg style="height:200px;width:auto;" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="bgGradEid" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#6a3000"/>
+                  <stop offset="55%" stop-color="#3a1800"/>
+                  <stop offset="100%" stop-color="#150800"/>
+                </radialGradient>
+                <filter id="glowEid" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glowTextEid" x="-5%" y="-5%" width="110%" height="110%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <pattern id="hexEid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <polygon points="5,0 10,3 10,7 5,10 0,7 0,3" fill="none" stroke="#7a4020" stroke-width="0.6" opacity="0.65"/>
+                </pattern>
+                <clipPath id="circClipEid"><circle cx="110" cy="95" r="88"/></clipPath>
+                <linearGradient id="wingGradEid" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#AA1800"/>
+                  <stop offset="35%" stop-color="#FF4500"/>
+                  <stop offset="70%" stop-color="#FF8C00"/>
+                  <stop offset="100%" stop-color="#FFD700"/>
+                </linearGradient>
+                <linearGradient id="textYellowEid" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFDE7"/>
+                  <stop offset="30%" stop-color="#FFE000"/>
+                  <stop offset="100%" stop-color="#F5A000"/>
+                </linearGradient>
+                <linearGradient id="neonRingEid" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFD700"/>
+                  <stop offset="30%" stop-color="#FF8C00"/>
+                  <stop offset="70%" stop-color="#FF8C00"/>
+                  <stop offset="100%" stop-color="#FFD700"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Main dark circle -->
+              <circle cx="110" cy="95" r="88" fill="url(#bgGradEid)"/>
+              <!-- Honeycomb texture -->
+              <circle cx="110" cy="95" r="88" fill="url(#hexEid)" clip-path="url(#circClipEid)"/>
+
+              <!-- Outer neon glow ring -->
+              <circle cx="110" cy="95" r="86" fill="none" stroke="#FF8C00" stroke-width="8" opacity="0.65" filter="url(#glowEid)"/>
+              <circle cx="110" cy="95" r="86" fill="none" stroke="#FFD700" stroke-width="2.5" opacity="1"/>
+              <circle cx="110" cy="95" r="79" fill="none" stroke="#FF8C00" stroke-width="1.5" opacity="0.35"/>
+
+              <!-- Gold metallic outer border -->
+              <circle cx="110" cy="95" r="88" fill="none" stroke="url(#neonRingEid)" stroke-width="4"/>
+
+              <!-- LEFT WING (large, feathered) -->
+              <g filter="url(#glowEid)">
+                <path d="M25 100 Q2 78 6 48 Q16 70 30 80 Q10 60 18 34 Q26 58 34 70 Q20 46 30 26 Q40 52 36 74 Q44 56 38 90 Z" fill="url(#wingGradEid)" opacity="0.97"/>
+                <path d="M28 105 Q8 88 12 62 Q20 78 32 86" fill="url(#wingGradEid)" opacity="0.5"/>
+              </g>
+              <!-- RIGHT WING (large, feathered) -->
+              <g filter="url(#glowEid)">
+                <path d="M195 100 Q218 78 214 48 Q204 70 190 80 Q210 60 202 34 Q194 58 186 70 Q200 46 190 26 Q180 52 184 74 Q176 56 182 90 Z" fill="url(#wingGradEid)" opacity="0.97"/>
+                <path d="M192 105 Q212 88 208 62 Q200 78 188 86" fill="url(#wingGradEid)" opacity="0.5"/>
+              </g>
+
+              <!-- ROOSTER (large, centered top) -->
+              <g transform="translate(70,10) scale(1.1)">
+                <!-- Tail -->
+                <path d="M5 55 Q-12 42 -10 22 Q-3 38 6 46" fill="#F5B800" opacity="0.9"/>
+                <path d="M5 62 Q-15 52 -13 30 Q-5 46 6 54" fill="#FFD84D" opacity="0.7"/>
+                <!-- Body -->
+                <ellipse cx="24" cy="58" rx="18" ry="15" fill="#F5B800"/>
+                <!-- Neck -->
+                <path d="M18 44 Q24 37 30 44 Q28 52 20 52 Z" fill="#F5B800"/>
+                <!-- Head -->
+                <circle cx="26" cy="28" r="13" fill="#F5B800"/>
+                <!-- Comb -->
+                <path d="M21 17 Q22 8 24 14 Q26 6 27 13 Q29 7 31 15 Q33 9 34 17" fill="#C0281C" stroke-width="0"/>
+                <!-- Wattle -->
+                <path d="M30 34 Q36 38 33 44 Q28 40 30 34" fill="#C0281C"/>
+                <!-- Beak -->
+                <path d="M36 27 L44 29 L36 32 Z" fill="#FFD84D"/>
+                <!-- Eye -->
+                <circle cx="30" cy="26" r="4" fill="#1a0500"/>
+                <circle cx="31" cy="25" r="1.5" fill="#fff"/>
+                <!-- Crown -->
+                <path d="M17 19 L20 11 L23 18 L26 9 L29 18 L32 11 L35 19 Z" fill="#FFD700" stroke="#F5A000" stroke-width="0.8"/>
+                <circle cx="26" cy="10" r="2.5" fill="#FF4500"/>
+                <!-- Legs -->
+                <rect x="18" y="73" width="5" height="11" rx="2" fill="#F5B800"/>
+                <rect x="26" y="73" width="5" height="11" rx="2" fill="#F5B800"/>
+              </g>
+
+              <!-- "Chicken" text - italic, inside circle -->
+              <text x="110" y="120" text-anchor="middle" font-family="'Georgia',serif" font-style="italic" font-weight="700" font-size="24" fill="url(#textYellowEid)" filter="url(#glowTextEid)" letter-spacing="2">Chicken</text>
+              <!-- "Nar" text - big bold -->
+              <text x="110" y="155" text-anchor="middle" font-family="'Georgia',serif" font-style="italic" font-weight="900" font-size="38" fill="url(#textYellowEid)" filter="url(#glowTextEid)" letter-spacing="3">Nar</text>
+              <!-- Red bar -->
+              <rect x="35" y="160" width="150" height="20" rx="4" fill="#C0281C"/>
+              <text x="110" y="174" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="10" fill="#fff" letter-spacing="1.5" font-weight="600">Fried Chicken And Burger</text>
+            </svg>
+            <div class="eid-tagline" style="margin-top:0.25rem;opacity:0;height:0;overflow:hidden;"></div>
+        </div>
+
+        <h2 class="eid-greeting" style="position:relative;z-index:2;">عيد الأضحي المبارك</h2>
+        <p class="eid-sub" style="position:relative;z-index:2;">كل عام و انتم بخير</p>
+    </section>
+
+    <!-- MENU TABS SECTION -->
+    <section class="categories-section" id="menu-cats">
+        <div class="section-header">
+            <span class="section-tag">قائمتنا</span>
+            <h2 class="section-title">اختار وجبتك</h2>
+            <p class="section-desc">فرايد تشيكن - مشاريب - إضافات</p>
+        </div>
+
+        <!-- Tab buttons -->
+        <div class="menu-tabs" id="menuTabs">
+            <button class="menu-tab active" data-tab="fried">🍗 فرايد تشيكن</button>
+            <button class="menu-tab" data-tab="drinks">🥤 مشاريب</button>
+            <button class="menu-tab" data-tab="extras">🍟 إضافات</button>
+        </div>
+
+        <!-- FRIED CHICKEN -->
+        <div class="tab-panel active" id="tab-fried">
+            <div class="categories-grid" id="menuGrid">
+                <div class="cat-card visible" data-delay="0">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400&h=300&fit=crop" alt="فرايد تشيكن كلاسيك"></div>
+                    <div class="cat-name">فرايد تشيكن كلاسيك</div>
+                </div>
+                <div class="cat-card visible" data-delay="60">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=400&h=300&fit=crop" alt="بوكيه تشيكن"></div>
+                    <div class="cat-name">بوكيه تشيكن 🔥</div>
+                </div>
+                <div class="cat-card visible" data-delay="120">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1585325701165-97e5a41e7e75?w=400&h=300&fit=crop" alt="تشيكن ستريبس"></div>
+                    <div class="cat-name">تشيكن ستريبس</div>
+                </div>
+                <div class="cat-card visible" data-delay="180">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&h=300&fit=crop" alt="كريسبي تشيكن"></div>
+                    <div class="cat-name">كريسبي تشيكن</div>
+                </div>
+                <div class="cat-card visible" data-delay="240">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=300&fit=crop" alt="سبايسي تشيكن"></div>
+                    <div class="cat-name">سبايسي تشيكن 🌶️</div>
+                </div>
+                <div class="cat-card visible" data-delay="300">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="تشيكن برجر"></div>
+                    <div class="cat-name">تشيكن برجر</div>
+                </div>
+                <div class="cat-card visible" data-delay="360">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=300&fit=crop" alt="وينجز"></div>
+                    <div class="cat-name">وينجز</div>
+                </div>
+                <div class="cat-card visible" data-delay="420">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop" alt="تشيكن ناجتس"></div>
+                    <div class="cat-name">تشيكن ناجتس</div>
+                </div>
+                <div class="cat-card visible" data-delay="480">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop" alt="تشيكن سلايدرز"></div>
+                    <div class="cat-name">تشيكن سلايدرز</div>
+                </div>
+                <div class="cat-card visible" data-delay="540">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1598514982901-c63b9ef2cb83?w=400&h=300&fit=crop" alt="تشيكن رول"></div>
+                    <div class="cat-name">تشيكن رول</div>
+                </div>
+                <div class="cat-card visible" data-delay="600">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop" alt="وجبة فاميلي"></div>
+                    <div class="cat-name">وجبة فاميلي 👨‍👩‍👧</div>
+                </div>
+                <div class="cat-card visible" data-delay="660">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1469307670767-3f0c00e95297?w=400&h=300&fit=crop" alt="اجرائيل ستريبس"></div>
+                    <div class="cat-name">اجرائيل ستريبس 💀</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="tab-panel" id="tab-drinks">
+            <div class="categories-grid">
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=300&fit=crop" alt="كولا"></div>
+                    <div class="cat-name">كولا 🥤</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400&h=300&fit=crop" alt="برتقال فريش"></div>
+                    <div class="cat-name">برتقال فريش</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400&h=300&fit=crop" alt="ليمون بالنعناع"></div>
+                    <div class="cat-name">ليمون بالنعناع</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=300&fit=crop" alt="مياه معدنية"></div>
+                    <div class="cat-name">مياه معدنية</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=300&fit=crop" alt="عصير مانجو"></div>
+                    <div class="cat-name">عصير مانجو 🥭</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop" alt="ملك شيك"></div>
+                    <div class="cat-name">ملك شيك 🍦</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="آيس تي"></div>
+                    <div class="cat-name">آيس تي</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=300&fit=crop" alt="عصير تفاح"></div>
+                    <div class="cat-name">عصير تفاح 🍎</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXTRAS -->
+        <div class="tab-panel" id="tab-extras">
+            <div class="categories-grid">
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop" alt="فرايز"></div>
+                    <div class="cat-name">فرايز 🍟</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1585325701165-97e5a41e7e75?w=400&h=300&fit=crop" alt="كول سلو"></div>
+                    <div class="cat-name">كول سلو</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&h=300&fit=crop" alt="صوص رانش"></div>
+                    <div class="cat-name">صوص رانش</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=400&h=300&fit=crop" alt="صوص حار"></div>
+                    <div class="cat-name">صوص حار 🌶️</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=300&fit=crop" alt="كورن كوب"></div>
+                    <div class="cat-name">كورن كوب 🌽</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop" alt="أرز"></div>
+                    <div class="cat-name">أرز بالزبدة</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=300&fit=crop" alt="بطاطس ويدجز"></div>
+                    <div class="cat-name">بطاطس ويدجز</div>
+                </div>
+                <div class="cat-card visible">
+                    <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="جبنة إضافية"></div>
+                    <div class="cat-name">جبنة إضافية 🧀</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add image button -->
+        <div class="add-menu-container">
+            <button class="add-menu-btn" id="addMenuBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                أضف صورة جديدة للمنيو
+            </button>
+        </div>
+        <input type="file" id="menuImageInput" accept="image/*" style="display:none;" multiple>
+    </section>
+
+    <!-- APP PROMO -->
+    <section class="app-section">
+        <div class="app-inner">
+            <svg style="height:90px;width:auto;margin:0 auto 1rem;display:block;" viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="bgA" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#5a2800"/>
+                  <stop offset="100%" stop-color="#1a0800"/>
+                </radialGradient>
+                <filter id="glowA"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <pattern id="hexA" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <polygon points="3,0 6,2 6,4 3,6 0,4 0,2" fill="none" stroke="#7a4020" stroke-width="0.4" opacity="0.6"/>
+                </pattern>
+                <clipPath id="ccA"><circle cx="45" cy="45" r="42"/></clipPath>
+                <linearGradient id="wgA" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#CC2200"/><stop offset="50%" stop-color="#FF6600"/><stop offset="100%" stop-color="#FFD700"/>
+                </linearGradient>
+                <linearGradient id="tgA" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF176"/><stop offset="100%" stop-color="#F5B800"/>
+                </linearGradient>
+              </defs>
+              <circle cx="45" cy="45" r="42" fill="url(#bgA)"/>
+              <circle cx="45" cy="45" r="42" fill="url(#hexA)" clip-path="url(#ccA)"/>
+              <circle cx="45" cy="45" r="40" fill="none" stroke="#FF8C00" stroke-width="4" opacity="0.7" filter="url(#glowA)"/>
+              <circle cx="45" cy="45" r="40" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.9"/>
+              <circle cx="45" cy="45" r="42" fill="none" stroke="#D4920A" stroke-width="2"/>
+              <!-- Wings -->
+              <g filter="url(#glowA)"><path d="M5 48 Q-4 36 -1 20 Q5 32 12 38 Q3 26 7 14 Q12 26 16 34 Q10 22 15 12 Q20 26 18 38 Z" fill="url(#wgA)" opacity="0.95"/></g>
+              <g filter="url(#glowA)"><path d="M85 48 Q94 36 91 20 Q85 32 78 38 Q87 26 83 14 Q78 26 74 34 Q80 22 75 12 Q70 26 72 38 Z" fill="url(#wgA)" opacity="0.95"/></g>
+              <!-- Rooster small -->
+              <g transform="translate(29,8) scale(0.6)">
+                <ellipse cx="18" cy="48" rx="14" ry="12" fill="#F5B800"/>
+                <circle cx="18" cy="24" r="11" fill="#F5B800"/>
+                <path d="M14 15 Q15 8 17 13 Q18 7 20 13 Q22 8 23 15" fill="#C0281C"/>
+                <path d="M26 24 L32 25 L26 27 Z" fill="#FFD84D"/>
+                <circle cx="21" cy="23" r="3" fill="#1a0800"/>
+                <path d="M4 40 Q-6 32 -4 18 Q1 30 5 36" fill="#F5B800"/>
+                <rect x="14" y="60" width="4" height="9" rx="1.5" fill="#F5B800"/>
+                <rect x="20" y="60" width="4" height="9" rx="1.5" fill="#F5B800"/>
+                <path d="M11 17 L14 10 L17 16 L18 9 L20 16 L23 10 L26 17 Z" fill="#FFD700"/>
+              </g>
+              <!-- Text -->
+              <text x="115" y="38" text-anchor="middle" font-family="'Georgia',serif" font-style="italic" font-weight="700" font-size="16" fill="url(#tgA)" filter="url(#glowA)">Chicken</text>
+              <text x="115" y="60" text-anchor="middle" font-family="'Georgia',serif" font-style="italic" font-weight="900" font-size="24" fill="url(#tgA)" filter="url(#glowA)">Nar</text>
+              <rect x="73" y="64" width="84" height="13" rx="2" fill="#C0281C"/>
+              <text x="115" y="74" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="7" fill="#fff" font-weight="600">Fried Chicken And Burger</text>
+            </svg>
+            <div class="app-title">تطبيق Chicken Nar - حمله الآن</div>
+            <div class="app-buttons">
+                <a href="#" class="app-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    <div class="app-btn-label">
+                        <span>Download on the</span>
+                        <span>App Store</span>
+                    </div>
+                </a>
+                <a href="#" class="app-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.37.2.8.21 1.2.03l12.56-7.22-2.81-2.82-10.95 9.01zM.52 2.17C.2 2.56 0 3.12 0 3.83v16.34c0 .71.2 1.27.52 1.66l.09.09 9.15-9.16v-.21L.61 2.08l-.09.09zM19.79 9.64l-2.87-1.65L14 11.17l2.92 2.92 2.88-1.65c.82-.47.82-1.34-.01-1.8zM4.38.21L16.94 7.43l-2.81 2.81L3.18.24C3.58.06 4.01.07 4.38.21z"/></svg>
+                    <div class="app-btn-label">
+                        <span>GET IT ON</span>
+                        <span>Google Play</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANCHES -->
+    <section class="branches-section" id="branches">
+        <div class="section-header">
+            <span class="section-tag">فروعنا</span>
+            <h2 class="section-title">نحن قريبون منك</h2>
+            <p class="section-desc">6 فروع في أنحاء القاهرة الكبرى</p>
+        </div>
+
+        <div class="branches-grid">
+            <article class="branch-card" data-delay="0">
+                <div class="branch-icon">📍</div>
+                <div class="branch-info">
+                    <div class="branch-name">فرع فيصل</div>
+                    <div class="branch-area">شارع فيصل، الجيزة</div>
+                    <span class="branch-status"><span class="status-dot"></span>متاح للتوصيل</span>
+                </div>
+            </article>
+
+            <article class="branch-card" data-delay="100">
+                <div class="branch-icon">📍</div>
+                <div class="branch-info">
+                    <div class="branch-name">فرع خاتم المرسلين</div>
+                    <div class="branch-area">منطقة خاتم المرسلين، القاهرة</div>
+                    <span class="branch-status"><span class="status-dot"></span>متاح للتوصيل</span>
+                </div>
+            </article>
+
+            <article class="branch-card" data-delay="200">
+                <div class="branch-icon">📍</div>
+                <div class="branch-info">
+                    <div class="branch-name">فرع حدائق أكتوبر</div>
+                    <div class="branch-area">المحور المركزي، 6 أكتوبر</div>
+                    <span class="branch-status"><span class="status-dot"></span>متاح للتوصيل</span>
+                </div>
+            </article>
+
+            <article class="branch-card" data-delay="300">
+                <div class="branch-icon">📍</div>
+                <div class="branch-info">
+                    <div class="branch-name">فرع إمبابة</div>
+                    <div class="branch-area">سوق إمبابة، الجيزة</div>
+                    <span class="branch-status"><span class="status-dot"></span>متاح للتوصيل</span>
+                </div>
+            </article>
+
+            <article class="branch-card" data-delay="400">
+                <div class="branch-icon">📍</div>
+                <div class="branch-info">
+                    <div class="branch-name">فرع الوراق</div>
+                    <div class="branch-area">منطقة الوراق، شمال الجيزة</div>
+                    <span class="branch-status"><span class="status-dot"></span>متاح للتوصيل</span>
+                </div>
+            </article>
+
+            <article class="branch-card" data-delay="500">
+                <div class="branch-icon">📍</div>
+                <div class="branch-info">
+                    <div class="branch-name">فرع السيدة زينب</div>
+                    <div class="branch-area">ميدان السيدة زينب، القاهرة</div>
+                    <span class="branch-status"><span class="status-dot"></span>متاح للتوصيل</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-logo-wrap">
+            <svg style="height:100px;width:auto;" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="bgF" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#6a3000"/>
+                  <stop offset="100%" stop-color="#1a0800"/>
+                </radialGradient>
+                <filter id="glowF"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <pattern id="hexF" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+                  <polygon points="3.5,0 7,2.2 7,4.8 3.5,7 0,4.8 0,2.2" fill="none" stroke="#7a4020" stroke-width="0.45" opacity="0.65"/>
+                </pattern>
+                <clipPath id="ccF"><circle cx="50" cy="50" r="47"/></clipPath>
+                <linearGradient id="wgF" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#CC2200"/><stop offset="50%" stop-color="#FF6600"/><stop offset="100%" stop-color="#FFD700"/>
+                </linearGradient>
+                <linearGradient id="tgF" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF59D"/><stop offset="100%" stop-color="#F5B800"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="47" fill="url(#bgF)"/>
+              <circle cx="50" cy="50" r="47" fill="url(#hexF)" clip-path="url(#ccF)"/>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#FF8C00" stroke-width="5" opacity="0.7" filter="url(#glowF)"/>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#FFD700" stroke-width="2"/>
+              <circle cx="50" cy="50" r="47" fill="none" stroke="#D4920A" stroke-width="2.5"/>
+              <!-- Wings -->
+              <g filter="url(#glowF)"><path d="M6 54 Q-5 40 -2 22 Q6 36 14 43 Q3 30 8 15 Q14 30 18 39 Q11 25 17 13 Q23 28 21 43 Z" fill="url(#wgF)" opacity="0.95"/></g>
+              <g filter="url(#glowF)"><path d="M94 54 Q105 40 102 22 Q94 36 86 43 Q97 30 92 15 Q86 30 82 39 Q89 25 83 13 Q77 28 79 43 Z" fill="url(#wgF)" opacity="0.95"/></g>
+              <!-- Rooster -->
+              <g transform="translate(32,9) scale(0.68)">
+                <ellipse cx="18" cy="50" rx="16" ry="13" fill="#F5B800"/>
+                <circle cx="18" cy="26" r="13" fill="#F5B800"/>
+                <path d="M13 16 Q15 8 17 13 Q18 7 20 13 Q22 8 24 16" fill="#C0281C"/>
+                <path d="M28 26 L36 27 L28 30 Z" fill="#FFD84D"/>
+                <circle cx="22" cy="24" r="3.5" fill="#1a0800"/>
+                <path d="M2 43 Q-9 33 -7 18 Q-1 32 4 38" fill="#F5B800"/>
+                <rect x="13" y="63" width="5" height="11" rx="2" fill="#F5B800"/>
+                <rect x="21" y="63" width="5" height="11" rx="2" fill="#F5B800"/>
+                <path d="M10 18 L13 10 L16 17 L18 9 L20 17 L23 10 L26 18 Z" fill="#FFD700"/>
+              </g>
+              <!-- Text right side -->
+              <text x="148" y="42" text-anchor="middle" font-family="'Georgia',serif" font-style="italic" font-weight="700" font-size="20" fill="url(#tgF)" filter="url(#glowF)">Chicken</text>
+              <text x="148" y="68" text-anchor="middle" font-family="'Georgia',serif" font-style="italic" font-weight="900" font-size="30" fill="url(#tgF)" filter="url(#glowF)">Nar</text>
+              <rect x="102" y="72" width="92" height="15" rx="3" fill="#C0281C"/>
+              <text x="148" y="83" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="8" fill="#fff" font-weight="600">Fried Chicken And Burger</text>
+            </svg>
+        </div>
+        <p class="footer-tagline">Fried Chicken And Burger - نسعى دائماً لتقديم أفضل تجربة</p>
+
+        <div>
+            <a href="tel:17330" class="footer-order">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                اطلب الآن: 17330
+            </a>
+        </div>
+
+        <div class="social-links">
+            <a href="#" class="social-link" aria-label="فيسبوك">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="إنستجرام">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="واتساب">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="تيك توك">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </a>
+        </div>
+
+        <p class="copyright">جميع الحقوق محفوظة © 2024 Chicken Nar</p>
+    </footer>
+
+    <script>
+        // Confetti generation
+        const confettiContainer = document.getElementById('confettiContainer');
+        const colors = ['#C0281C','#fff','#F5B800','#FFD84D','#8B1A10','#FF6B6B'];
+        for (let i = 0; i < 30; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'confetti-dot';
+            const size = Math.random() * 10 + 5;
+            dot.style.cssText = `
+                width:${size}px;height:${size}px;
+                background:${colors[Math.floor(Math.random()*colors.length)]};
+                top:${Math.random()*-10}%;
+                left:${Math.random()*100}%;
+                animation-duration:${Math.random()*8+6}s;
+                animation-delay:${Math.random()*8}s;
+                opacity:${Math.random()*0.6+0.2};
+            `;
+            confettiContainer.appendChild(dot);
+        }
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        });
+        mobileNav.querySelectorAll('.nav-link, .btn-order-header').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => entry.target.classList.add('visible'), parseInt(delay));
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.cat-card, .branch-card, .menu-item').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Tab switching
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Add menu images
+        const addMenuBtn = document.getElementById('addMenuBtn');
+        const menuImageInput = document.getElementById('menuImageInput');
+        const menuGrid = document.getElementById('menuGrid');
+
+        addMenuBtn.addEventListener('click', () => menuImageInput.click());
+
+        menuImageInput.addEventListener('change', (e) => {
+            Array.from(e.target.files).forEach((file, i) => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const card = document.createElement('div');
+                    card.className = 'cat-card visible';
+                    card.innerHTML = `
+                        <div class="cat-img-wrap">
+                            <img src="${ev.target.result}" alt="${file.name}">
+                        </div>
+                        <div class="cat-name">${file.name.replace(/\.[^/.]+$/, '')}</div>
+                    `;
+                    menuGrid.appendChild(card);
+                };
+                reader.readAsDataURL(file);
+            });
+            menuImageInput.value = '';
+        });
+
+        // Add to order notification
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.add-btn')) {
+                const btn = e.target.closest('.add-btn');
+                btn.style.transform = 'scale(0.85)';
+                setTimeout(() => btn.style.transform = '', 150);
+
+                const notif = document.createElement('div');
+                notif.className = 'notif';
+                notif.textContent = '✅ تمت الإضافة للطلب!';
+                document.body.appendChild(notif);
+                setTimeout(() => notif.classList.add('show'), 10);
+                setTimeout(() => {
+                    notif.classList.remove('show');
+                    setTimeout(() => notif.remove(), 350);
+                }, 2200);
+            }
+        });
+    </script>
+</body>
+</html>
